@@ -1,0 +1,285 @@
+z<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTS Watch Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+   <link rel="stylesheet" href="Project.css">
+   <style>
+    img{
+        aspect-ratio: 2;
+        /* object-fit: contain; */
+    }
+   </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i><img src="data:image/png;base64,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" alt="" height="60px"></i>
+                    <span> Premium</span>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="project.html">Home</a></li>
+                        <li><a href="collection.html">Collections</a></li>
+                        <li><a href="bestseller.html">Best Sellers</a></li>
+                        <li><a href="onsale.html">On Sale</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search bar"></i>
+                        <input type="text" placeholder="Search watches...">
+                    </div>
+                    <a href="signup.html"><button class="btn">Sign In</button></a>
+                </div>
+            </div>
+        </div>
+        </header>
+    <!-- Hero Section -->
+     <div id="carouselExampleFade" class="carousel slide carousel-fade">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://royalwrist.pk/wp-content/uploads/2025/08/2-1-1.jpg" class="d-block w-100 img-fluid" alt="..." height="500px">
+    </div>
+    <div class="carousel-item">
+      <img src="https://rafiqsonsonline.com/wp-content/uploads/2025/10/Desktop-01-copy.webp
+" class="d-block w-100 img-fluid" alt="..." height="500px">
+    </div>
+    <div class="carousel-item">
+      <img src="https://global.blackshark.com/cdn/shop/files/BS-Watch-X-Pro-_-PC-__01.png?v=1750066264&width=1400
+" class="d-block w-100 img-fluid" alt="..." height="500px">
+    </div>
+    <div class="carousel-item">
+      <img src="https://royalwrist.pk/wp-content/smush-webp/2025/08/1-1-1-1400x510.jpg.webp" height="500px" class="d-block w-100 img-fluid" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<br><br>
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Categories -->
+        <div class="categories">
+            <a href="project.html"><button class="category-btn active">All</button></a>
+            <a href="smart watch.html"><button class="category-btn">Smart Watches</button></a>
+            <a href="classic watch.html"><button class="category-btn">Classic</button></a>
+            <a href="limited edition.html"><button class="category-btn">Limited Edition</button></a>
+            <a href="accessorise.html"><button class="category-btn">Accessories</button></a>
+        </div>
+
+        <!-- Featured Watch -->
+        <div class="featured">
+            <div class="featured-watch">
+                <div class="mub">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsQPT3AkdUi_7xK7fypLcVDPa1fbmINJL0rg&s" alt="Premium Spotify smartwatch with black band and green accents" style="height: 200px; width: 200px; border-radius: 10px;" >
+                </div>
+                <div class="featured-details">
+                    <h2 class="discover">Discover The Time</h2>
+                    <p>Our flagship smartwatch with integrated Classic controls,
+                        <br> heart rate monitoring, and 24-hour battery life.</p>
+                    <a href="about.html"><button class="btn">Learn More</button></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Watches -->
+        <h2 class="section-title" style="font-size: 50px; font-family: fantasy;"> <u style="color: #1DB954;">Popular Right Now</u></h2>
+        <div class="watch-grid">
+            <!-- Watch 1 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToQhZkhwLW5A84rmKiJMSe_QEyavIT2EoXZA&s" alt="Modern smartwatch displaying Spotify interface with music controls">
+                </div>
+                <h3 class="watch-name">Black Aura</h3>
+                <p class="watch-price">$249.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 2 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLfyIEzL0ixmV3oDD8KVgPyaAwExfpQTeulg&s" alt="Classic analog watch with green face and black leather strap">
+                </div>
+                <h3 class="watch-name">Richard Mille Expand</h3>
+                <p class="watch-price">$1.34,999.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 3 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://i5.walmartimages.com/seo/POEDAGAR-Casual-Mens-Watches-Top-Brand-Luxury-Automatic-Mechanical-Business-Watch-Men-Waterproof-Reloj-Hombres-Tourbillon_3ac5200d-9f2e-4170-98f0-bb2561df40eb.3e0e321f11f7546cd5ea3f9d76c9e035.jpeg" alt="Sporty smartwatch with colorful display and fitness tracking features">
+                </div>
+                <h3 class="watch-name">Aokulasic POEDAGAR Casual</h3>
+                <p class="watch-price">$1699.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 4 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQarGmzcQ9IKWkUj6sCV5oEaycqF-6cQhAWVg&s" alt="Luxury watch with gold case and black dial featuring Spotify logo">
+                </div>
+                <h3 class="watch-name">Men's Cross Border Popular</h3>
+                <p class="watch-price">$669.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Arrivals -->
+        <h2 class="section-title" style="font-size: 50px; font-family: fantasy;">New Arrivals</h2>
+        <div class="watch-grid">
+            <!-- Watch 5 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://naviforcewatches.co/wp-content/uploads/2024/01/60.jpg" alt="Ultra-thin smartwatch with minimalist design and Spotify integration">
+                </div>
+                <h3 class="watch-name">Naviforce NF-8042 chronograph</h3>
+                <p class="watch-price">$229.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 6 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://longbowatch.com/wp-content/uploads/2023/05/longbo-83246-1.webp" alt="Smartwatch with large display showing multiple watch faces and Spotify controls">
+                </div>
+                <h3 class="watch-name">LONGBO Watch</h3>
+                <p class="watch-price">$279.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 7 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://paul-rich.com/cdn/shop/files/PR1009_Stardust_II_Brushed_SilverRed_Front_7_475x570.png.jpg?v=1734961805" alt="Retro-style watch with vinyl record motif on the face and green accents">
+                </div>
+                <h3 class="watch-name">Paul Rich</h3>
+                <p class="watch-price">$159.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+            
+            <!-- Watch 8 -->
+            <div class="watch-card">
+                <div class="watch-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu1hBepqWz87wKisGDsv5ouRyrOohTcpIcKypyab4AbRIv7NA221aXSdXoTT2UBTfaqcs&usqp=CAU" alt="Modern chronograph watch with green and black color scheme and tachymeter">
+                </div>
+                <h3 class="watch-name">G-Shock 100% Original</h3>
+                <p class="watch-price">$199.99</p>
+                <div class="watch-actions">
+                    <button><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button><i class="fas fa-heart"></i> Save</button>
+                </div>
+            </div>
+        </div>
+    </main>
+<br><hr style="color: #1DB954;">
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Premium Watches</h3>
+                    <p>Bringing time together in perfect harmony.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com"><i class="fab fa-facebook"></i></a>
+                        <a href="https://tiktok.com"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com"><i class="fab fa-youtube"></i></a>
+                        <a href="https://whatsapp.com"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="collection.html">All Watches</a></li>
+                        <li><a href="bestseller.html">Best Sellers</a></li>
+                        <li><a href="onsale.html">Sale</a></li>           
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="customer service.html">Customer Service</a></li>
+                        <li><a href="trackorder.html">Track Order</a></li>
+                     
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About</h3>
+                    <ul>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025  premium Watches. A fictional product for demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category buttons
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add to cart animation
+            const addToCartButtons = document.querySelectorAll('.watch-actions button:first-child');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
